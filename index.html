@@ -78,7 +78,7 @@
       height: 50px;
       object-fit: cover;
       display: block;
-      mix-blend-mode: screen; /* logonun siyah zemini sayfaya karışır, kutu görünmez */
+      /* logo saydam PNG: arka planda kutu oluşmaz */
     }
 
     .tagline {
@@ -336,9 +336,8 @@
 
     .team-photo {
       width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      object-position: center 40%;
+      max-width: 820px;
+      height: auto;
       display: block;
       margin-top: 38px;
       border: 1px solid #303030;
@@ -355,6 +354,7 @@
     .avatar .eclipse { --size: 104px; position: absolute; top: -6px; left: -6px; }
     .team .card h3 { margin-top: 22px; }
     .team .card p { margin-top: 8px; }
+    .team .card p.duty { color: #e6e6e6; font-size: 15px; letter-spacing: 0.3px; margin-top: 12px; }
 
     .profile-link {
       margin-top: auto;
@@ -449,7 +449,6 @@
       .steps { grid-template-columns: 1fr 1fr; }
       .steps li:nth-child(2) { border-right: 0; }
       .steps li:nth-child(-n+2) { border-bottom: 1px solid #303030; }
-      .team-photo { max-height: 260px; }
     }
   </style>
 </head>
@@ -526,7 +525,7 @@
         <span>YTU Startup House</span>
         <span>YTU Innovation Hub</span>
         <span><span class="tr">YTÜ Merkezi Araştırma Laboratuvarı</span><span class="en">YTÜ Central Research Laboratory</span></span>
-        <span>GETAM</span>
+        <span><span class="tr">GETAM · Geri Kazanım Test ve Araştırma Merkezi</span><span class="en">GETAM · Recycling Testing and Research Center</span></span>
       </div>
     </section>
 
@@ -638,6 +637,7 @@
           <div class="avatar"><img src="./cemil.jpg" alt="Cemil Aysöndü" loading="lazy"><i class="eclipse"></i></div>
           <h3>Cemil Aysöndü</h3>
           <div class="role"><span class="tr">Kurucu Ortak · Kimyager</span><span class="en">Co-founder · Chemist</span></div>
+          <p class="duty"><span class="tr">Üretim ve Kalite Kontrol</span><span class="en">Production &amp; Quality Control</span></p>
           <a class="profile-link" href="https://www.linkedin.com/in/aysondu/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </article>
 
@@ -645,6 +645,7 @@
           <div class="avatar"><img src="./melike.jpg" alt="Melike Orcan" loading="lazy"><i class="eclipse"></i></div>
           <h3>Melike Orcan</h3>
           <div class="role"><span class="tr">Kurucu Ortak · Kimyager</span><span class="en">Co-founder · Chemist</span></div>
+          <p class="duty"><span class="tr">Ar-Ge</span><span class="en">Research &amp; Development</span></p>
           <p><span class="tr">YTÜ Kimya Bölümü, Organik Kimya yüksek lisans öğrencisi.</span><span class="en">MSc student in Organic Chemistry, Yıldız Technical University.</span></p>
           <a class="profile-link" href="https://www.linkedin.com/in/melike-orcan-510659332/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </article>
@@ -653,6 +654,7 @@
           <div class="avatar"><img src="./yunus.jpg" alt="Yunus Emre Akbaşlı" loading="lazy"><i class="eclipse"></i></div>
           <h3>Yunus Emre Akbaşlı</h3>
           <div class="role"><span class="tr">Kurucu Ortak</span><span class="en">Co-founder</span></div>
+          <p class="duty"><span class="tr">Mühendislik Uygulamaları</span><span class="en">Engineering Applications</span></p>
           <p><span class="tr">İTÜ, Gemi İnşaatı ve Makineleri Mühendisliği.</span><span class="en">Naval Architecture and Marine Engineering, Istanbul Technical University.</span></p>
           <a class="profile-link" href="https://www.linkedin.com/in/yunus-emre-akba%C5%9Fl%C4%B1-78aa31264/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </article>
