@@ -160,6 +160,111 @@
 
     .hero { padding: 40px 12% 100px; }
 
+    /* ---- Kayan haber şeridi ---- */
+    .slider { --img-h: 300px; margin-bottom: 44px; max-width: 760px; scroll-margin-top: 110px; }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .slider-window {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #303030;
+      background: var(--bg-2);
+      touch-action: pan-y;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    /* Fotoğraf üstte, yazı altta: yüzler yazının altında kalmaz */
+    .slide {
+      flex: 0 0 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide img {
+      width: 100%;
+      height: var(--img-h);
+      object-fit: cover;
+      object-position: center var(--fy, 45%);
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .slide-caption {
+      padding: 14px 18px 16px;
+      border-top: 1px solid #262626;
+      flex: 1;
+    }
+    .slide-caption time { color: var(--dim); font-size: 12px; letter-spacing: 1px; }
+    .slide-caption h3 { font-size: 18px; font-weight: 400; line-height: 1.3; margin: 3px 0 6px; }
+    .slide-more { color: var(--accent); font-size: 12px; letter-spacing: 1px; }
+    .slide:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+
+    .slider-arrow {
+      position: absolute;
+      top: calc(var(--img-h) / 2);
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .slider-arrow:hover { background: rgba(0, 0, 0, 0.8); }
+    .slider-arrow.prev { left: 12px; }
+    .slider-arrow.next { right: 12px; }
+
+    .slider-dots { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+    .slider-dots button {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 1px solid #777;
+      border-radius: 50%;
+      background: none;
+      cursor: pointer;
+    }
+    .slider-dots button[aria-selected="true"] { background: #fff; border-color: #fff; }
+
+    /* Geniş ekranda: yazı solda, haberler sağda */
+    @media (min-width: 1100px) {
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        gap: 64px;
+        align-items: start;
+        padding-top: 28px;
+      }
+      .hero-text { grid-column: 1; grid-row: 1; padding-top: 34px; }
+      .slider { --img-h: 240px; grid-column: 2; grid-row: 1; margin-bottom: 0; }
+      .hero h1 { font-size: clamp(36px, 3.6vw, 60px); }
+    }
+
+    /* Bilgisayarda kapak daha alçak: haberler ilk ekranda görünsün */
+    @media (min-width: 761px) {
+      .banner { height: clamp(230px, 19vw, 360px); }
+      /* kapak resmi kırpılınca slogan aynı yerde kalsın */
+      .banner-slogan { top: calc(50% + 5.2vw); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slider-track { transition: none; }
+    }
+
     .eyebrow {
       color: var(--accent);
       font-size: 12px;
@@ -442,6 +547,9 @@
       .banner-slogan { left: 50%; letter-spacing: 0.4em; gap: 1em; }
       .banner-slogan::before, .banner-slogan::after { width: 2.5em; }
       .hero { padding: 24px 7% 70px; }
+      .slider { --img-h: 220px; }
+      .slide-caption h3 { font-size: 16px; }
+      .slider-arrow { width: 32px; height: 32px; font-size: 18px; }
       section.content { padding: 65px 7%; }
       .cards { grid-template-columns: 1fr; }
       .feature { grid-template-columns: 1fr; padding: 26px; gap: 22px; }
@@ -485,6 +593,49 @@
     </div>
 
     <div class="hero">
+      <aside class="slider" id="news" aria-roledescription="carousel" aria-label="Son haberler / Latest news">
+        <div class="slider-head">
+          <span class="section-label"><i class="eclipse"></i><span class="tr">Son haberler</span><span class="en">Latest news</span></span>
+        </div>
+
+        <div class="slider-window">
+          <div class="slider-track">
+            <a class="slide" href="https://www.linkedin.com/feed/update/urn:li:activity:7519395918140448768/" target="_blank" rel="noopener noreferrer">
+              <img src="./haber-kasifler.jpg" alt="Yıldız Kaşifleri 2026 — YTÜ Yıldız Teknopark" style="--fy: 38%">
+              <div class="slide-caption">
+                <time datetime="2026-11"><span class="tr">Kasım 2026</span><span class="en">November 2026</span></time>
+                <h3><span class="tr">Yıldız Kaşifleri 2026 buluşması</span><span class="en">Yıldız Kaşifleri 2026 meetup</span></h3>
+                <span class="slide-more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
+              </div>
+            </a>
+
+            <a class="slide" href="https://www.linkedin.com/feed/update/urn:li:activity:7508500767473831937/" target="_blank" rel="noopener noreferrer">
+              <img src="./haber-cayola.jpg" alt="NOVA ve Çayola — YTÜ Merkezi Araştırma Laboratuvarı" style="--fy: 58%">
+              <div class="slide-caption">
+                <time datetime="2026-10"><span class="tr">Ekim 2026</span><span class="en">October 2026</span></time>
+                <h3><span class="tr">Çayola'dan laboratuvarımıza ziyaret</span><span class="en">Çayola visits our laboratory</span></h3>
+                <span class="slide-more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
+              </div>
+            </a>
+
+            <a class="slide" href="https://www.linkedin.com/feed/update/urn:li:activity:7487580973597888512/" target="_blank" rel="noopener noreferrer">
+              <img src="./haber-destek.jpg" alt="NOVA ekibi YTÜ Yıldız Teknopark önünde" style="--fy: 65%">
+              <div class="slide-caption">
+                <time datetime="2026-08"><span class="tr">Ağustos 2026</span><span class="en">August 2026</span></time>
+                <h3><span class="tr">Ekipman ve malzeme desteği aldık</span><span class="en">Awarded equipment &amp; materials support</span></h3>
+                <span class="slide-more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
+              </div>
+            </a>
+          </div>
+
+          <button class="slider-arrow prev" type="button" aria-label="Önceki / Previous">‹</button>
+          <button class="slider-arrow next" type="button" aria-label="Sonraki / Next">›</button>
+        </div>
+
+        <div class="slider-dots" role="tablist"></div>
+      </aside>
+
+      <div class="hero-text">
       <div class="eyebrow">
         <span class="tr">Malzeme · Bilim · Sürdürülebilirlik</span>
         <span class="en">Materials · Science · Sustainability</span>
@@ -501,6 +652,7 @@
       </p>
 
       <a class="button" href="#work"><span class="tr">NOVA'YI KEŞFET ↗</span><span class="en">DISCOVER NOVA ↗</span></a>
+      </div>
     </div>
 
     <section class="content" id="about">
@@ -589,42 +741,7 @@
       </p>
     </section>
 
-    <section class="content news" id="news">
-      <div class="section-label"><i class="eclipse"></i><span class="tr">Haberler</span><span class="en">News</span></div>
-      <h2><span class="tr">NOVA'dan son gelişmeler</span><span class="en">Latest from NOVA</span></h2>
-
-      <div class="cards">
-        <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7519395918140448768/" target="_blank" rel="noopener noreferrer">
-          <img class="news-img" src="./haber-kasifler.jpg" alt="Yıldız Kaşifleri 2026 — YTÜ Yıldız Teknopark" loading="lazy">
-          <div class="news-body">
-            <time datetime="2026-11"><span class="tr">Kasım 2026</span><span class="en">November 2026</span></time>
-            <h3><span class="tr">Yıldız Kaşifleri 2026 buluşması</span><span class="en">Yıldız Kaşifleri 2026 meetup</span></h3>
-            <p><span class="tr">YTÜ Yıldız Teknopark Genel Müdürü Doç. Dr. Muhammet Garip'in davetiyle, Yıldız Kaşifleri 2026 Programı kapsamında diğer girişimci ekiplerle bir araya geldik.</span><span class="en">At the invitation of YTÜ Yıldız Teknopark General Manager Assoc. Prof. Muhammet Garip, we met with fellow startup teams as part of the Yıldız Kaşifleri 2026 programme.</span></p>
-            <span class="more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
-          </div>
-        </a>
-
-        <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7508500767473831937/" target="_blank" rel="noopener noreferrer">
-          <img class="news-img" src="./haber-cayola.jpg" alt="NOVA ve Çayola — YTÜ Merkezi Araştırma Laboratuvarı" loading="lazy">
-          <div class="news-body">
-            <time datetime="2026-10"><span class="tr">Ekim 2026</span><span class="en">October 2026</span></time>
-            <h3><span class="tr">Çayola'dan laboratuvarımıza ziyaret</span><span class="en">Çayola visits our laboratory</span></h3>
-            <p><span class="tr">Çayola Genel Müdürü Av. Ömer Elitok laboratuvarımızı ziyaret etti. Sürdürülebilir malzeme teknolojileri ve çay atıklarının değerlendirilmesi üzerine verimli görüşmeler yaptık.</span><span class="en">Çayola General Manager Ömer Elitok visited our laboratory. We had productive discussions on sustainable material technologies and the valorization of tea waste.</span></p>
-            <span class="more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
-          </div>
-        </a>
-
-        <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7487580973597888512/" target="_blank" rel="noopener noreferrer">
-          <img class="news-img" src="./haber-destek.jpg" alt="NOVA ekibi YTÜ Yıldız Teknopark önünde" loading="lazy">
-          <div class="news-body">
-            <time datetime="2026-08"><span class="tr">Ağustos 2026</span><span class="en">August 2026</span></time>
-            <h3><span class="tr">Ekipman ve malzeme desteği aldık</span><span class="en">Awarded equipment &amp; materials support</span></h3>
-            <p><span class="tr">YTÜ Yıldız Teknopark ve YTU Startup House öncülüğünde şekillenen girişim fikrimizle ekipman ve malzeme desteği almaya hak kazandık.</span><span class="en">Our venture idea, shaped under YTÜ Yıldız Teknopark and YTU Startup House, was awarded equipment and materials support.</span></p>
-            <span class="more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
-          </div>
-        </a>
-      </div>
-    </section>
+    
 
     <section class="content team" id="team">
       <div class="section-label"><i class="eclipse"></i><span class="tr">Ekip</span><span class="en">Team</span></div>
@@ -700,6 +817,64 @@
         });
       });
       apply(document.documentElement.lang === "en" ? "en" : "tr");
+    })();
+
+    /* Kayan haber şeridi */
+    (function () {
+      var slider = document.querySelector(".slider");
+      if (!slider) return;
+      var track = slider.querySelector(".slider-track");
+      var slides = track.children;
+      var dotsBox = slider.querySelector(".slider-dots");
+      var win = slider.querySelector(".slider-window");
+      var n = slides.length, i = 0, timer = null, paused = false;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      for (var k = 0; k < n; k++) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.setAttribute("role", "tab");
+        d.setAttribute("aria-label", (k + 1) + " / " + n);
+        d.addEventListener("click", (function (x) { return function () { go(x); restart(); }; })(k));
+        dotsBox.appendChild(d);
+      }
+      var dots = dotsBox.children;
+
+      function go(x) {
+        i = (x + n) % n;
+        track.style.transform = "translateX(" + (-100 * i) + "%)";
+        for (var k = 0; k < n; k++) {
+          dots[k].setAttribute("aria-selected", k === i ? "true" : "false");
+          slides[k].setAttribute("aria-hidden", k === i ? "false" : "true");
+          slides[k].tabIndex = k === i ? 0 : -1;
+        }
+      }
+      function restart() {
+        clearInterval(timer);
+        if (!reduce) timer = setInterval(function () { if (!paused) go(i + 1); }, 5000);
+      }
+
+      slider.querySelector(".prev").addEventListener("click", function () { go(i - 1); restart(); });
+      slider.querySelector(".next").addEventListener("click", function () { go(i + 1); restart(); });
+      slider.addEventListener("mouseenter", function () { paused = true; });
+      slider.addEventListener("mouseleave", function () { paused = false; });
+      slider.addEventListener("focusin", function () { paused = true; });
+      slider.addEventListener("focusout", function () { paused = false; });
+
+      /* Parmakla kaydırma */
+      var startX = null, moved = false;
+      win.addEventListener("pointerdown", function (e) { startX = e.clientX; moved = false; });
+      win.addEventListener("pointermove", function (e) { if (startX !== null && Math.abs(e.clientX - startX) > 10) moved = true; });
+      win.addEventListener("pointerup", function (e) {
+        if (startX === null) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 40) { go(dx < 0 ? i + 1 : i - 1); restart(); }
+        startX = null;
+      });
+      win.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+      go(0);
+      restart();
     })();
   </script>
 </body>
