@@ -1,102 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NOVA Materials Lab — Bilimle işlenmiş doğa. Sustainable materials and scientific innovation.">
-  <link rel="icon" type="image/jpeg" href="./favicon.jpg">
   <title>NOVA Materials Lab | Bilimle İşlenmiş Doğa</title>
+  <meta name="description" content="NOVA Materials Lab — Bilimle işlenmiş doğa. Sürdürülebilir malzemeler, polimer kompozitler ve atıktan değer. Sustainable materials and scientific innovation.">
+  <link rel="icon" type="image/jpeg" href="./favicon.jpg">
+
+  <!-- Link paylaşıldığında çıkan önizleme kartı -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NOVA Materials Lab">
+  <meta property="og:title" content="NOVA Materials Lab | Bilimle İşlenmiş Doğa">
+  <meta property="og:description" content="Sürdürülebilir malzemeler, polimer kompozitler ve atıktan değer. Bilimden girişime, atıktan değere.">
+  <meta property="og:url" content="https://novamaterialslab.github.io/">
+  <meta property="og:image" content="https://novamaterialslab.github.io/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>
+    /* Dil seçimi: önce kayıtlı tercih, yoksa tarayıcı dili */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("nova-lang"); } catch (e) {}
+      var lang = saved || ((navigator.language || "tr").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+      document.documentElement.lang = lang;
+    })();
+  </script>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080808;
+      --bg-2: #0d0d0d;
+      --bg-3: #101010;
+      --line: #262626;
+      --text: #f5f5f5;
+      --muted: #aaa;
+      --dim: #888;
+      --accent: #b7cbb8;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      background: #080808;
-      color: #f5f5f5;
+      background: var(--bg);
+      color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
+    /* ---- İki dil ---- */
+    html[lang="tr"] .en, html[lang="en"] .tr { display: none !important; }
+
+    /* ---- Üst bölüm ---- */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 25px 8%;
-      border-bottom: 1px solid #292929;
+      gap: 20px;
+      padding: 20px 8%;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(8px);
     }
 
     .brand img {
       width: 150px;
-      height: 48px;
+      height: 50px;
       object-fit: cover;
-      object-position: center;
       display: block;
+      mix-blend-mode: screen; /* logonun siyah zemini sayfaya karışır, kutu görünmez */
     }
 
     .tagline {
       font-size: 10px;
-      color: #aaa;
+      color: var(--muted);
       letter-spacing: 3px;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
-    nav {
+    .nav-wrap { display: flex; align-items: center; gap: 28px; }
+
+    nav { display: flex; gap: 24px; font-size: 13px; color: #ccc; }
+    nav a:hover { color: #fff; }
+
+    .lang-switch {
       display: flex;
-      gap: 25px;
-      font-size: 13px;
-      color: #ccc;
+      border: 1px solid #3a3a3a;
+      font-size: 11px;
+      letter-spacing: 1px;
     }
 
-    nav a:hover {
-      color: white;
+    .lang-switch button {
+      background: none;
+      border: 0;
+      color: var(--dim);
+      padding: 6px 10px;
+      cursor: pointer;
+      font: inherit;
     }
 
-    .hero {
-      min-height: 78vh;
+    .lang-switch button[aria-pressed="true"] { background: var(--text); color: #000; }
+
+    /* ---- Giriş ---- */
+    .banner {
+      position: relative;
+      height: clamp(220px, 33vw, 520px);
+      background: #000 url("./nova-cover.jpg") center / cover no-repeat;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 35%;
+      background: linear-gradient(transparent, var(--bg));
+    }
+
+    /* Kapaktaki slogan: resmin değil sayfanın yazısı, her ekranda keskin */
+    .banner-slogan {
+      position: absolute;
+      z-index: 1;
+      left: 50.7%;
+      top: 66%;
+      transform: translate(-50%, -50%);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 90px 12%;
-      background:
-        linear-gradient(rgba(8,8,8,0.65), rgba(8,8,8,0.82)),
-        url("./nova-cover.png") center/cover no-repeat;
+      align-items: center;
+      gap: 1.6em;
+      white-space: nowrap;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      font-size: clamp(11px, 1.15vw, 18px);
+      letter-spacing: 0.55em;
+      color: #f0f0f0;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
     }
+
+    .banner-slogan::before,
+    .banner-slogan::after {
+      content: "";
+      width: 7em;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7));
+    }
+
+    .banner-slogan::after {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.7), transparent);
+      margin-left: -0.55em; /* son harften sonraki boşluğu dengele */
+    }
+
+    .hero { padding: 40px 12% 100px; }
 
     .eyebrow {
-      color: #b7cbb8;
+      color: var(--accent);
       font-size: 12px;
       letter-spacing: 4px;
       text-transform: uppercase;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
     }
 
     h1 {
-      font-size: clamp(40px, 7vw, 78px);
+      font-size: clamp(38px, 6.5vw, 74px);
       line-height: 1.08;
       font-weight: 400;
-      max-width: 850px;
+      max-width: 900px;
       letter-spacing: -2px;
     }
 
-    h1 span {
-      color: #b7cbb8;
-    }
+    h1 em, h2 em { font-style: normal; color: var(--accent); }
 
     .intro {
-      max-width: 550px;
+      max-width: 580px;
       color: #ccc;
       font-size: 16px;
       margin-top: 25px;
@@ -104,27 +187,29 @@
 
     .button {
       display: inline-block;
-      border: 1px solid #aaa;
+      border: 1px solid var(--muted);
       padding: 13px 22px;
       margin-top: 32px;
+      margin-right: 8px;
       font-size: 13px;
       letter-spacing: 1px;
-      width: fit-content;
       transition: 0.2s;
     }
 
-    .button:hover {
-      background: white;
-      color: black;
-    }
+    .button:hover { background: #fff; color: #000; }
 
+    /* ---- Bölümler ---- */
     section.content {
-      padding: 85px 12%;
-      border-top: 1px solid #252525;
+      padding: 90px 12%;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 80px;
     }
 
     .section-label {
-      color: #b7cbb8;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent);
       font-size: 11px;
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -133,49 +218,193 @@
     h2 {
       font-size: clamp(29px, 4vw, 45px);
       font-weight: 400;
-      margin: 14px 0 20px;
+      line-height: 1.2;
+      margin: 14px 0 22px;
     }
 
-    .body-text {
-      max-width: 700px;
-      color: #aaa;
-      font-size: 15px;
+    .body-text { max-width: 720px; color: var(--muted); font-size: 15px; }
+    .body-text + .body-text { margin-top: 14px; }
+
+    /* ---- Tutulma (logo'daki O) sembolü ---- */
+    .eclipse {
+      --size: 14px;
+      position: relative;
+      flex: none;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-left-color: rgba(255, 255, 255, 0.12);
+      border-bottom-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 2px -2px 10px rgba(255, 255, 255, 0.12);
     }
 
+    .eclipse::after {
+      content: "";
+      position: absolute;
+      top: 2%;
+      right: 2%;
+      width: 34%;
+      height: 34%;
+      transform: translate(30%, -30%);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 18%, rgba(255, 255, 255, 0.45) 30%, transparent 70%);
+    }
+
+    /* ---- Kartlar ---- */
     .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-top: 35px;
+      margin-top: 38px;
     }
 
     .card {
       border: 1px solid #303030;
-      padding: 28px 22px;
-      min-height: 190px;
-      background: #0d0d0d;
+      padding: 28px 24px;
+      background: var(--bg-2);
+      display: flex;
+      flex-direction: column;
     }
 
     .card .number {
-      color: #b7cbb8;
+      color: var(--accent);
       font-size: 12px;
       letter-spacing: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .card h3 {
-      font-size: 19px;
-      font-weight: 400;
-      margin: 25px 0 10px;
+    .card h3 { font-size: 19px; font-weight: 400; line-height: 1.3; margin: 22px 0 10px; }
+    .card p { color: #999; font-size: 13px; }
+
+    /* ---- Öne çıkan çalışma ---- */
+    .feature {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-top: 38px;
+      padding: 34px;
+      border: 1px solid #303030;
+      background: linear-gradient(135deg, #0f120f, var(--bg-2));
     }
 
-    .card p {
-      color: #999;
-      font-size: 13px;
+    .feature .eclipse { --size: 96px; border-width: 1.5px; }
+    .feature h3 { font-size: 22px; font-weight: 400; margin-bottom: 10px; }
+    .feature p { color: var(--muted); font-size: 14px; max-width: 640px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tags span {
+      border: 1px solid #333;
+      color: #bbb;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 4px 10px;
     }
 
-    .contact {
-      background: #101010;
+    /* ---- Haberler ---- */
+    .news .card { padding: 0; transition: border-color 0.2s; }
+    .news .card:hover { border-color: #555; }
+
+    .news-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+      border-bottom: 1px solid #262626;
+      filter: saturate(0.85);
+      transition: filter 0.3s;
     }
+
+    .news .card:hover .news-img { filter: none; }
+    .news-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .news-body time { color: var(--dim); font-size: 12px; letter-spacing: 1px; }
+    .news-body h3 { margin: 10px 0 10px; }
+    .news-body .more {
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    /* ---- Ekip ---- */
+    .team .card { align-items: flex-start; }
+
+    .team-photo {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+      margin-top: 38px;
+      border: 1px solid #303030;
+    }
+
+    .avatar { position: relative; width: 92px; height: 92px; }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar .eclipse { --size: 104px; position: absolute; top: -6px; left: -6px; }
+    .team .card h3 { margin-top: 22px; }
+    .team .card p { margin-top: 8px; }
+
+    .profile-link {
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .profile-link:hover { text-decoration: underline; }
+
+    /* ---- Yaklaşım adımları ---- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 26px;
+      border: 1px solid #303030;
+    }
+    .steps li {
+      list-style: none;
+      padding: 22px 20px;
+      border-right: 1px solid #303030;
+      background: var(--bg-2);
+    }
+    .steps li:last-child { border-right: 0; }
+    .steps b { display: block; color: var(--accent); font-size: 11px; letter-spacing: 2px; font-weight: 400; margin-bottom: 8px; }
+    .steps li > span { font-size: 14px; color: #ddd; }
+    .steps small { display: block; color: #888; font-size: 12px; margin-top: 6px; line-height: 1.5; }
+
+    /* ---- Destekçiler ---- */
+    .partners {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+      max-width: 820px;
+    }
+    .partners-title { margin-top: 36px; color: var(--dim); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+    .partners > span {
+      border: 1px solid #2e2e2e;
+      color: #bbb;
+      font-size: 12px;
+      padding: 7px 12px;
+    }
+    .role { color: var(--accent); font-size: 12px; letter-spacing: 1px; }
+
+    /* ---- İletişim ---- */
+    .contact { background: var(--bg-3); }
+    .mail { display: inline-block; margin-top: 24px; color: var(--accent); }
+    .mail:hover { text-decoration: underline; }
 
     footer {
       padding: 25px 8%;
@@ -187,139 +416,263 @@
       font-size: 12px;
     }
 
-    @media (max-width: 650px) {
+    /* ---- Tablet ---- */
+    @media (max-width: 960px) {
+      .nav-wrap { gap: 18px; }
+      nav { gap: 16px; }
+      section.content, .hero { padding-left: 7%; padding-right: 7%; }
+      .cards { gap: 14px; }
+      .card { padding: 24px 18px; }
+      .news .card { padding: 0; }
+      .news-body { padding: 20px 18px; }
+    }
+
+    /* ---- Telefon ---- */
+    @media (max-width: 760px) {
       header {
-        align-items: flex-start;
-        gap: 20px;
+        position: static;
         flex-direction: column;
-        padding: 22px 6%;
+        align-items: flex-start;
+        padding: 20px 6%;
       }
 
-      nav {
-        gap: 17px;
-        flex-wrap: wrap;
-      }
-
-      .hero {
-        padding: 80px 7%;
-        min-height: 70vh;
-      }
-
-      section.content {
-        padding: 65px 7%;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
+      .nav-wrap { width: 100%; justify-content: space-between; align-items: flex-start; }
+      nav { flex-wrap: wrap; gap: 10px 16px; }
+      .banner { height: 220px; background-size: auto 100%; }
+      .banner-slogan { left: 50%; letter-spacing: 0.4em; gap: 1em; }
+      .banner-slogan::before, .banner-slogan::after { width: 2.5em; }
+      .hero { padding: 24px 7% 70px; }
+      section.content { padding: 65px 7%; }
+      .cards { grid-template-columns: 1fr; }
+      .feature { grid-template-columns: 1fr; padding: 26px; gap: 22px; }
+      .feature .eclipse { --size: 64px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .steps li:nth-child(2) { border-right: 0; }
+      .steps li:nth-child(-n+2) { border-bottom: 1px solid #303030; }
+      .team-photo { max-height: 260px; }
     }
   </style>
 </head>
 
 <body>
   <header>
-    <a href="#" aria-label="NOVA ana sayfa">
+    <a href="#" aria-label="NOVA">
       <div class="brand">
-        <img src="./nova-logo.png" alt="NOVA Logo">
+        <img src="./logo-600.png" alt="NOVA" width="150" height="50">
       </div>
       <div class="tagline">BİLİMLE İŞLENMİŞ DOĞA</div>
     </a>
 
-    <nav>
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="nav-wrap">
+      <nav>
+        <a href="#about"><span class="tr">Hakkımızda</span><span class="en">About</span></a>
+        <a href="#research"><span class="tr">Odak</span><span class="en">Focus</span></a>
+        <a href="#work"><span class="tr">Çalışmalar</span><span class="en">Work</span></a>
+        <a href="#news"><span class="tr">Haberler</span><span class="en">News</span></a>
+        <a href="#team"><span class="tr">Ekip</span><span class="en">Team</span></a>
+        <a href="#contact"><span class="tr">İletişim</span><span class="en">Contact</span></a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Dil / Language">
+        <button type="button" data-set-lang="tr">TR</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+    </div>
   </header>
 
   <main>
+    <div class="banner" role="img" aria-label="NOVA — Bilimle işlenmiş doğa.">
+      <p class="banner-slogan" aria-hidden="true">BİLİMLE İŞLENMİŞ DOĞA</p>
+    </div>
+
     <div class="hero">
-      <div class="eyebrow">Materials · Science · Sustainability</div>
-      <h1>Engineering a more <span>sustainable</span> future.</h1>
+      <div class="eyebrow">
+        <span class="tr">Malzeme · Bilim · Sürdürülebilirlik</span>
+        <span class="en">Materials · Science · Sustainability</span>
+      </div>
+
+      <h1>
+        <span class="tr">Daha <em>sürdürülebilir</em> bir geleceğin malzemelerini geliştiriyoruz.</span>
+        <span class="en">Engineering a more <em>sustainable</em> future.</span>
+      </h1>
+
       <p class="intro">
-        We explore the intersection of material science,
-        polymer engineering and sustainable innovation.
-        Turning scientific ideas into material solutions.
+        <span class="tr">Malzeme bilimi, polimer mühendisliği ve sürdürülebilir inovasyonun kesişiminde çalışıyor; bilimsel fikirleri gerçek malzeme çözümlerine dönüştürüyoruz.</span>
+        <span class="en">We explore the intersection of material science, polymer engineering and sustainable innovation — turning scientific ideas into material solutions.</span>
       </p>
-      <a class="button" href="#research">DISCOVER NOVA ↗</a>
+
+      <a class="button" href="#work"><span class="tr">NOVA'YI KEŞFET ↗</span><span class="en">DISCOVER NOVA ↗</span></a>
     </div>
 
     <section class="content" id="about">
-      <div class="section-label">Who we are</div>
-      <h2>Science shaped by nature.</h2>
+      <div class="section-label"><i class="eclipse"></i><span class="tr">Biz kimiz</span><span class="en">Who we are</span></div>
+      <h2>
+        <span class="tr">Bilimden girişime, <em>atıktan değere.</em></span>
+        <span class="en">From science to venture, <em>from waste to value.</em></span>
+      </h2>
       <p class="body-text">
-        NOVA Materials Lab is an emerging materials innovation
-        initiative focused on sustainable materials, polymer
-        composites and the transformation of waste into
-        value-added material solutions.
+        <span class="tr">NOVA Materials Lab, sürdürülebilirlik ve ileri malzeme bilimi odağında çalışan bir girişimdir. Polimer kompozitler, geri dönüştürülmüş plastikler ve atık bazlı malzeme geliştirme alanlarında yenilikçi çözümler üretir.</span>
+        <span class="en">NOVA Materials Lab is an emerging materials innovation initiative focused on sustainable materials, polymer composites, recycled plastics and the transformation of waste into value-added material solutions.</span>
       </p>
+      <p class="body-text">
+        <span class="tr">Yolculuğumuz Yıldız Kaşifleri programıyla başladı; YTÜ Yıldız Teknopark ve YTU Startup House desteğiyle laboratuvar çalışmalarımızı büyütüyoruz.</span>
+        <span class="en">Our journey began with the Yıldız Kaşifleri programme, and we are growing our laboratory work with the support of YTÜ Yıldız Teknopark and YTU Startup House.</span>
+      </p>
+
+      <div class="partners-title"><span class="tr">Yolculuğumuzda yanımızda olanlar</span><span class="en">Supported along the way by</span></div>
+      <div class="partners">
+        <span>Yıldız Kaşifleri</span>
+        <span>YTÜ Yıldız Teknopark</span>
+        <span>YTU Startup House</span>
+        <span>YTU Innovation Hub</span>
+        <span><span class="tr">YTÜ Merkezi Araştırma Laboratuvarı</span><span class="en">YTÜ Central Research Laboratory</span></span>
+        <span>GETAM</span>
+      </div>
     </section>
 
     <section class="content" id="research">
-      <div class="section-label">Our focus</div>
-      <h2>Research &amp; Innovation</h2>
+      <div class="section-label"><i class="eclipse"></i><span class="tr">Odak alanlarımız</span><span class="en">Our focus</span></div>
+      <h2><span class="tr">Araştırma &amp; İnovasyon</span><span class="en">Research &amp; Innovation</span></h2>
 
       <div class="cards">
         <article class="card">
-          <div class="number">01 / MATERIALS</div>
-          <h3>Polymer Composites</h3>
-          <p>Exploring polymer systems, composite formulations
-          and material performance.</p>
+          <div class="number"><span class="tr">01 / MALZEME</span><span class="en">01 / MATERIALS</span></div>
+          <h3><span class="tr">Polimer Kompozitler</span><span class="en">Polymer Composites</span></h3>
+          <p><span class="tr">Polimer sistemleri, kompozit formülasyonları ve malzeme performansı üzerine çalışmalar.</span><span class="en">Exploring polymer systems, composite formulations and material performance.</span></p>
         </article>
 
         <article class="card">
-          <div class="number">02 / SUSTAINABILITY</div>
-          <h3>Waste Valorization</h3>
-          <p>Investigating how waste streams can become
-          valuable resources for new materials.</p>
+          <div class="number"><span class="tr">02 / SÜRDÜRÜLEBİLİRLİK</span><span class="en">02 / SUSTAINABILITY</span></div>
+          <h3><span class="tr">Atıktan Değer</span><span class="en">Waste Valorization</span></h3>
+          <p><span class="tr">Yumurta kabuğu gibi gıda atıklarının yeni malzemeler için değerli kaynaklara nasıl dönüşebileceğini araştırıyoruz.</span><span class="en">Investigating how food waste such as eggshells can become valuable resources for new materials.</span></p>
         </article>
 
         <article class="card">
-          <div class="number">03 / ENGINEERING</div>
-          <h3>Material Development</h3>
-          <p>From formulation and processing to testing
-          and characterization.</p>
+          <div class="number"><span class="tr">03 / MÜHENDİSLİK</span><span class="en">03 / ENGINEERING</span></div>
+          <h3><span class="tr">Malzeme Geliştirme</span><span class="en">Material Development</span></h3>
+          <p><span class="tr">Formülasyon ve üretimden test ve karakterizasyona kadar.</span><span class="en">From formulation and processing to testing and characterization.</span></p>
         </article>
       </div>
     </section>
 
-    <section class="content" id="projects">
-      <div class="section-label">Our work</div>
-      <h2>Ideas into materials.</h2>
-      <p class="body-text">
-        We are building our research portfolio through
-        material development, experimental studies and
-        collaborations. More project details will be shared
-        as the work progresses.
+    <section class="content" id="work">
+      <div class="section-label"><i class="eclipse"></i><span class="tr">Çalışmalarımız</span><span class="en">Our work</span></div>
+      <h2><span class="tr">Fikirden <em>malzemeye.</em></span><span class="en">Ideas into <em>materials.</em></span></h2>
+
+      <div class="feature">
+        <i class="eclipse"></i>
+        <div>
+          <div class="number" style="color: var(--accent); font-size: 11px; letter-spacing: 2px; margin-bottom: 8px;"><span class="tr">ANA PROJEMİZ</span><span class="en">OUR CORE PROJECT</span></div>
+          <h3><span class="tr">Yumurta kabuğu takviyeli polimer matrisli kompozitler</span><span class="en">Eggshell-reinforced polymer matrix composites</span></h3>
+          <p>
+            <span class="tr">Ana çalışma konumuz; gıda sektöründe büyük miktarda açığa çıkan ve çoğunlukla çöpe giden yumurta kabuklarını, polimer kompozitlerde takviye malzemesi olarak kullanmak. Kalsiyum karbonat bakımından zengin yumurta kabuğunu işleyerek plastik matrislere katıyor; atığı değere dönüştüren, daha sürdürülebilir kompozit malzemeler geliştirmeyi hedefliyoruz.</span>
+            <span class="en">Our core work is turning eggshells — produced in large quantities by the food industry and mostly thrown away — into a reinforcement for polymer composites. By processing calcium carbonate-rich eggshell and incorporating it into plastic matrices, we aim to develop more sustainable composite materials that turn waste into value.</span>
+          </p>
+          <div class="tags">
+            <span class="tr">Yumurta kabuğu</span><span class="en">Eggshell</span>
+            <span class="tr">Polimer matrisli kompozit</span><span class="en">Polymer matrix composite</span>
+            <span class="tr">Kalsiyum karbonat</span><span class="en">Calcium carbonate</span>
+            <span class="tr">Döngüsel ekonomi</span><span class="en">Circular economy</span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li><b>01</b><span class="tr">Toplama &amp; temizleme</span><span class="en">Collection &amp; cleaning</span><small><span class="tr">Yumurta kabukları toplanır, yıkanır ve kurutulur.</span><span class="en">Eggshells are collected, washed and dried.</span></small></li>
+        <li><b>02</b><span class="tr">Öğütme</span><span class="en">Grinding</span><small><span class="tr">Kabuklar ince toz hâline getirilir.</span><span class="en">Shells are ground into a fine powder.</span></small></li>
+        <li><b>03</b><span class="tr">Kompozit üretimi</span><span class="en">Composite production</span><small><span class="tr">Toz, polimer matrise takviye olarak katılır.</span><span class="en">The powder is added to a polymer matrix as reinforcement.</span></small></li>
+        <li><b>04</b><span class="tr">Test &amp; karakterizasyon</span><span class="en">Testing &amp; characterization</span><small><span class="tr">Mekanik, termal ve yapısal özellikler incelenir.</span><span class="en">Mechanical, thermal and structural properties are examined.</span></small></li>
+      </ol>
+
+      <p class="body-text" style="margin-top: 26px;">
+        <span class="tr">Çay atığı gibi farklı biyo-atıkların malzemeye dönüştürülmesi de ilgilendiğimiz alanlar arasında. Yeni gelişmeleri burada paylaşacağız.</span>
+        <span class="en">Turning other bio-wastes, such as tea waste, into materials is also among our interests. We will share new developments here.</span>
       </p>
     </section>
 
+    <section class="content news" id="news">
+      <div class="section-label"><i class="eclipse"></i><span class="tr">Haberler</span><span class="en">News</span></div>
+      <h2><span class="tr">NOVA'dan son gelişmeler</span><span class="en">Latest from NOVA</span></h2>
+
+      <div class="cards">
+        <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7519395918140448768/" target="_blank" rel="noopener noreferrer">
+          <img class="news-img" src="./haber-kasifler.jpg" alt="Yıldız Kaşifleri 2026 — YTÜ Yıldız Teknopark" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-11"><span class="tr">Kasım 2026</span><span class="en">November 2026</span></time>
+            <h3><span class="tr">Yıldız Kaşifleri 2026 buluşması</span><span class="en">Yıldız Kaşifleri 2026 meetup</span></h3>
+            <p><span class="tr">YTÜ Yıldız Teknopark Genel Müdürü Doç. Dr. Muhammet Garip'in davetiyle, Yıldız Kaşifleri 2026 Programı kapsamında diğer girişimci ekiplerle bir araya geldik.</span><span class="en">At the invitation of YTÜ Yıldız Teknopark General Manager Assoc. Prof. Muhammet Garip, we met with fellow startup teams as part of the Yıldız Kaşifleri 2026 programme.</span></p>
+            <span class="more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7508500767473831937/" target="_blank" rel="noopener noreferrer">
+          <img class="news-img" src="./haber-cayola.jpg" alt="NOVA ve Çayola — YTÜ Merkezi Araştırma Laboratuvarı" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-10"><span class="tr">Ekim 2026</span><span class="en">October 2026</span></time>
+            <h3><span class="tr">Çayola'dan laboratuvarımıza ziyaret</span><span class="en">Çayola visits our laboratory</span></h3>
+            <p><span class="tr">Çayola Genel Müdürü Av. Ömer Elitok laboratuvarımızı ziyaret etti. Sürdürülebilir malzeme teknolojileri ve çay atıklarının değerlendirilmesi üzerine verimli görüşmeler yaptık.</span><span class="en">Çayola General Manager Ömer Elitok visited our laboratory. We had productive discussions on sustainable material technologies and the valorization of tea waste.</span></p>
+            <span class="more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7487580973597888512/" target="_blank" rel="noopener noreferrer">
+          <img class="news-img" src="./haber-destek.jpg" alt="NOVA ekibi YTÜ Yıldız Teknopark önünde" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-08"><span class="tr">Ağustos 2026</span><span class="en">August 2026</span></time>
+            <h3><span class="tr">Ekipman ve malzeme desteği aldık</span><span class="en">Awarded equipment &amp; materials support</span></h3>
+            <p><span class="tr">YTÜ Yıldız Teknopark ve YTU Startup House öncülüğünde şekillenen girişim fikrimizle ekipman ve malzeme desteği almaya hak kazandık.</span><span class="en">Our venture idea, shaped under YTÜ Yıldız Teknopark and YTU Startup House, was awarded equipment and materials support.</span></p>
+            <span class="more"><span class="tr">LinkedIn'de oku ↗</span><span class="en">Read on LinkedIn ↗</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="content team" id="team">
+      <div class="section-label"><i class="eclipse"></i><span class="tr">Ekip</span><span class="en">Team</span></div>
+      <h2><span class="tr">NOVA'nın arkasındakiler</span><span class="en">The people behind NOVA</span></h2>
+
+      <img class="team-photo" src="./ekip.jpg" alt="Cemil Aysöndü, Melike Orcan ve Yunus Emre Akbaşlı, YTÜ Yıldız Teknopark önünde" loading="lazy">
+
+      <div class="cards">
+        <article class="card">
+          <div class="avatar"><img src="./cemil.jpg" alt="Cemil Aysöndü" loading="lazy"><i class="eclipse"></i></div>
+          <h3>Cemil Aysöndü</h3>
+          <div class="role"><span class="tr">Kurucu Ortak · Kimyager</span><span class="en">Co-founder · Chemist</span></div>
+          <a class="profile-link" href="https://www.linkedin.com/in/aysondu/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="avatar"><img src="./melike.jpg" alt="Melike Orcan" loading="lazy"><i class="eclipse"></i></div>
+          <h3>Melike Orcan</h3>
+          <div class="role"><span class="tr">Kurucu Ortak · Kimyager</span><span class="en">Co-founder · Chemist</span></div>
+          <p><span class="tr">YTÜ Kimya Bölümü, Organik Kimya yüksek lisans öğrencisi.</span><span class="en">MSc student in Organic Chemistry, Yıldız Technical University.</span></p>
+          <a class="profile-link" href="https://www.linkedin.com/in/melike-orcan-510659332/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="avatar"><img src="./yunus.jpg" alt="Yunus Emre Akbaşlı" loading="lazy"><i class="eclipse"></i></div>
+          <h3>Yunus Emre Akbaşlı</h3>
+          <div class="role"><span class="tr">Kurucu Ortak</span><span class="en">Co-founder</span></div>
+          <p><span class="tr">İTÜ, Gemi İnşaatı ve Makineleri Mühendisliği.</span><span class="en">Naval Architecture and Marine Engineering, Istanbul Technical University.</span></p>
+          <a class="profile-link" href="https://www.linkedin.com/in/yunus-emre-akba%C5%9Fl%C4%B1-78aa31264/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </article>
+      </div>
+    </section>
+
     <section class="content contact" id="contact">
-  <div class="section-label">GET IN TOUCH</div>
-  <h2>Let's build something meaningful.</h2>
+      <div class="section-label"><i class="eclipse"></i><span class="tr">İletişim</span><span class="en">Get in touch</span></div>
+      <h2><span class="tr">Anlamlı bir şeyi birlikte inşa edelim.</span><span class="en">Let's build something meaningful.</span></h2>
 
-  <p class="body-text">
-    Interested in materials research, sustainable materials
-    or potential collaborations? Connect with NOVA Materials Lab.
-  </p>
-<p style="margin-top: 24px; color: #b7cbb8;">
-  <a href="mailto:novamaterials.lab@gmail.com">
-    novamaterials.lab@gmail.com
-  </a>
-</p>
-  <a class="button"
-     href="mailto:novamaterials.lab@gmail.com">
-    EMAIL NOVA ↗
-  </a>
+      <p class="body-text">
+        <span class="tr">Malzeme araştırmaları, sürdürülebilir malzemeler ya da olası iş birlikleriyle mi ilgileniyorsunuz? NOVA Materials Lab ile iletişime geçin.</span>
+        <span class="en">Interested in materials research, sustainable materials or potential collaborations? Connect with NOVA Materials Lab.</span>
+      </p>
 
-  <a class="button"
-     href="https://www.linkedin.com/company/nova-materials-lab/"
-     target="_blank"
-     rel="noopener noreferrer">
-    CONNECT ON LINKEDIN ↗
-  </a>
-</section>
+      <a class="mail" href="mailto:novamaterials.lab@gmail.com">novamaterials.lab@gmail.com</a>
+      <br>
+      <a class="button" href="mailto:novamaterials.lab@gmail.com"><span class="tr">E-POSTA GÖNDER ↗</span><span class="en">EMAIL NOVA ↗</span></a>
+      <a class="button" href="https://www.linkedin.com/company/nova-materials-lab/" target="_blank" rel="noopener noreferrer"><span class="tr">LINKEDIN'DE TAKİP ET ↗</span><span class="en">CONNECT ON LINKEDIN ↗</span></a>
+    </section>
   </main>
 
   <footer>
@@ -327,5 +680,25 @@
     <span>Bilimle işlenmiş doğa.</span>
     <span>© 2026 NOVA</span>
   </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      function apply(lang) {
+        document.documentElement.lang = lang;
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+        });
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var lang = b.getAttribute("data-set-lang");
+          try { localStorage.setItem("nova-lang", lang); } catch (e) {}
+          apply(lang);
+        });
+      });
+      apply(document.documentElement.lang === "en" ? "en" : "tr");
+    })();
+  </script>
 </body>
 </html>
